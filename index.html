@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yovana's Match Quest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MAIN MENU -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-container">
+      <h1 class="game-title">Yovana's<br>Match Quest</h1>
+      <p class="subtitle">A Memory Matching Adventure</p>
+      <div class="menu-buttons">
+        <button class="btn btn-play" onclick="showLevelSelect()">Play</button>
+        <button class="btn btn-shop" onclick="showShop()">Shop</button>
+        <button class="btn btn-how" onclick="showHowToPlay()">How to Play</button>
+      </div>
+      <div class="coin-display-menu">
+        <span class="coin-icon">&#x1FA99;</span>
+        <span id="menu-coins">0</span> coins
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div id="level-screen" class="screen">
+    <div class="level-container">
+      <h2>Select Level</h2>
+      <div class="coin-display-top">
+        <span class="coin-icon">&#x1FA99;</span>
+        <span id="level-coins">0</span>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+      <button class="btn btn-back" onclick="showMenu()">Back</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <div class="game-stat">
+        <span class="stat-label">Level</span>
+        <span id="game-level" class="stat-value">1</span>
+      </div>
+      <div class="game-stat">
+        <span class="stat-label">Moves</span>
+        <span id="game-moves" class="stat-value">0</span>
+      </div>
+      <div class="game-stat timer-stat">
+        <span class="stat-label">Time</span>
+        <span id="game-timer" class="stat-value">60</span>
+      </div>
+      <div class="game-stat">
+        <span class="stat-label">Pairs</span>
+        <span id="game-pairs" class="stat-value">0/0</span>
+      </div>
+      <div class="game-stat coin-stat">
+        <span class="coin-icon">&#x1FA99;</span>
+        <span id="game-coins" class="stat-value">0</span>
+      </div>
+    </div>
+    <div class="power-ups-bar">
+      <button id="pu-peek" class="power-up-btn" onclick="usePowerUp('peek')" title="Peek: Reveal all cards for 2s">
+        <span>&#x1F441;</span>
+        <span id="pu-peek-count" class="pu-count">0</span>
+      </button>
+      <button id="pu-hint" class="power-up-btn" onclick="usePowerUp('hint')" title="Hint: Highlight one matching pair">
+        <span>&#x1F4A1;</span>
+        <span id="pu-hint-count" class="pu-count">0</span>
+      </button>
+      <button id="pu-freeze" class="power-up-btn" onclick="usePowerUp('freeze')" title="Freeze: Pause timer for 10s">
+        <span>&#x2744;&#xFE0F;</span>
+        <span id="pu-freeze-count" class="pu-count">0</span>
+      </button>
+      <button id="pu-extra" class="power-up-btn" onclick="usePowerUp('extra')" title="Extra Time: +15 seconds">
+        <span>&#x23F0;</span>
+        <span id="pu-extra-count" class="pu-count">0</span>
+      </button>
+    </div>
+    <div id="card-grid" class="card-grid"></div>
+    <button class="btn btn-quit" onclick="quitGame()">Quit</button>
+  </div>
+
+  <!-- SHOP SCREEN -->
+  <div id="shop-screen" class="screen">
+    <div class="shop-container">
+      <h2>Shop</h2>
+      <div class="coin-display-top">
+        <span class="coin-icon">&#x1FA99;</span>
+        <span id="shop-coins">0</span>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <button class="btn btn-back" onclick="showMenu()">Back</button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div id="how-screen" class="screen">
+    <div class="how-container">
+      <h2>How to Play</h2>
+      <div class="instructions">
+        <div class="instruction-step">
+          <span class="step-icon">&#x1F0CF;</span>
+          <p><strong>Flip Cards</strong> &mdash; Click on cards to flip them over and reveal the image underneath.</p>
+        </div>
+        <div class="instruction-step">
+          <span class="step-icon">&#x1F50D;</span>
+          <p><strong>Find Matches</strong> &mdash; Flip two cards at a time. If they match, they stay face up!</p>
+        </div>
+        <div class="instruction-step">
+          <span class="step-icon">&#x23F1;</span>
+          <p><strong>Beat the Clock</strong> &mdash; Match all pairs before time runs out. Higher levels have less time per pair.</p>
+        </div>
+        <div class="instruction-step">
+          <span class="step-icon">&#x1FA99;</span>
+          <p><strong>Earn Coins</strong> &mdash; Complete levels to earn coins. Fewer moves &amp; more time left = more coins!</p>
+        </div>
+        <div class="instruction-step">
+          <span class="step-icon">&#x1F6CD;</span>
+          <p><strong>Buy Power-ups</strong> &mdash; Spend coins in the Shop on items like Peek, Hint, Freeze Time, and more!</p>
+        </div>
+        <div class="instruction-step">
+          <span class="step-icon">&#x2B50;</span>
+          <p><strong>10 Levels</strong> &mdash; Each level adds more cards and less time. Can you beat them all?</p>
+        </div>
+      </div>
+      <button class="btn btn-back" onclick="showMenu()">Back</button>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE MODAL -->
+  <div id="complete-modal" class="modal">
+    <div class="modal-content victory">
+      <h2 id="modal-title">Level Complete!</h2>
+      <div class="stars" id="modal-stars"></div>
+      <div class="result-stats">
+        <div class="result-row">
+          <span>Moves Used</span>
+          <span id="result-moves">0</span>
+        </div>
+        <div class="result-row">
+          <span>Time Left</span>
+          <span id="result-time">0s</span>
+        </div>
+        <div class="result-row">
+          <span>Base Reward</span>
+          <span id="result-base">0</span>
+        </div>
+        <div class="result-row">
+          <span>Move Bonus</span>
+          <span id="result-move-bonus">0</span>
+        </div>
+        <div class="result-row">
+          <span>Time Bonus</span>
+          <span id="result-time-bonus">0</span>
+        </div>
+        <div class="result-row highlight" id="result-multiplier-row" style="display:none">
+          <span>Lucky Charm (2x)</span>
+          <span id="result-multiplier">0</span>
+        </div>
+        <div class="result-row total">
+          <span>Total Coins</span>
+          <span><span class="coin-icon">&#x1FA99;</span> <span id="result-total">0</span></span>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn btn-play" id="btn-next-level" onclick="nextLevel()">Next Level</button>
+        <button class="btn btn-back" onclick="showLevelSelect()">Levels</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="gameover-modal" class="modal">
+    <div class="modal-content gameover">
+      <h2>Time's Up!</h2>
+      <p class="gameover-text">Don't worry, try again!</p>
+      <div class="modal-buttons">
+        <button class="btn btn-play" onclick="retryLevel()">Retry</button>
+        <button class="btn btn-back" onclick="showLevelSelect()">Levels</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
